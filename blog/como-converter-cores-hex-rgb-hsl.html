@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como converter cores HEX, RGB e HSL (e quando usar cada formato) | SEUIP.ORG</title>
+<meta name="description" content="Diferença entre HEX, RGB e HSL, como converter uma cor entre os formatos e qual usar em CSS, design e edição de imagem.">
+<link rel="canonical" href="https://seuip.org/blog/como-converter-cores-hex-rgb-hsl.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Como converter cores HEX, RGB e HSL (e quando usar cada formato) | SEUIP.ORG">
+<meta property="og:description" content="Diferença entre HEX, RGB e HSL, como converter uma cor entre os formatos e qual usar em CSS, design e edição de imagem.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seuip.org/blog/como-converter-cores-hex-rgb-hsl.html">
+<meta property="og:image" content="https://seuip.org/favicon.svg">
+<meta property="og:locale" content="pt_BR">
+<meta property="article:published_time" content="2026-12-23">
+<meta name="theme-color" content="#00ff99">
+<link rel="stylesheet" href="/assets/seuip.css">
+<style>
+.article{max-width:800px;margin:0 auto;padding:2rem 1rem}
+.breadcrumb{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-bottom:1.2rem}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
+.article h2{margin:2rem 0 .8rem;font-size:1.35rem}
+.article p{color:#c9d6d1;margin-bottom:1rem;line-height:1.8}
+.cta{background:linear-gradient(135deg,rgba(0,255,153,.12),rgba(0,255,153,.03));border:1px solid rgba(0,255,153,.35);border-radius:16px;padding:1.4rem;margin:2rem 0;text-align:center}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:.6rem}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 2rem}
+.tools a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.55rem 1rem;text-decoration:none;font-weight:600;font-size:.92rem}
+.tools a:hover{border-color:var(--primary)}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem}
+.faq-item h3{color:var(--primary);font-size:1.02rem;margin-bottom:.4rem}
+.faq-item p{margin:0}
+header.top{text-align:center;padding:1.4rem 1rem;border-bottom:1px solid var(--border)}
+header.top a.logo{font-size:1.9rem;font-weight:900;color:var(--primary);text-decoration:none;letter-spacing:-1px}
+header.top p{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-bottom:.8rem}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MCNWEQ8XMH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MCNWEQ8XMH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2713105320249369" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como converter cores HEX, RGB e HSL (e quando usar cada formato)", "description": "Diferença entre HEX, RGB e HSL, como converter uma cor entre os formatos e qual usar em CSS, design e edição de imagem.", "url": "https://seuip.org/blog/como-converter-cores-hex-rgb-hsl.html", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "SEUIP.ORG"}, "publisher": {"@type": "Organization", "name": "SEUIP.ORG"}, "articleSection": "Design"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HEX e RGB mostram cores diferentes?", "acceptedAnswer": {"@type": "Answer", "text": "Não. São duas escritas da mesma cor. #00FF99 e rgb(0, 255, 153) são idênticos na tela."}}, {"@type": "Question", "name": "Como deixo uma cor mais clara mantendo o tom?", "acceptedAnswer": {"@type": "Answer", "text": "No HSL, aumente a luminosidade. É a forma mais previsível de criar tons claros e escuros da mesma cor."}}, {"@type": "Question", "name": "Posso usar HSL em qualquer navegador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, HSL é suportado há muitos anos em todos os navegadores modernos, assim como HEX e RGB."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="logo" href="/">SEUIP.ORG</a><p>Blog — Design</p></header>
+<main class="article">
+<nav class="breadcrumb"><a href="/">Início</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>Design</span></nav>
+<h1>Como converter cores HEX, RGB e HSL (e quando usar cada formato)</h1>
+<p class="meta">4 min de leitura · Publicado em 23 de dezembro de 2026 · SEUIP.ORG</p>
+<p>Você pega uma cor de referência em um site, ela vem em HEX. O programa de edição pede RGB. O CSS do projeto usa HSL. São três jeitos de descrever a mesma cor, e converter entre eles na mão é perda de tempo. Entender o que cada formato significa ajuda a escolher o certo para cada situação.</p>
+<h2>HEX: o formato da web</h2>
+<p>O HEX escreve a cor como seis caracteres hexadecimais depois do sinal de cerquilha, dois para cada canal: vermelho, verde e azul. O verde vibrante #00FF99, por exemplo, tem zero de vermelho, máximo de verde e um toque de azul. É o formato mais usado em CSS, identidade visual e manual de marca, porque é curto, fácil de copiar e colar.</p>
+<p>Quando os pares se repetem, dá para abreviar para três caracteres: #0F9 equivale a #00FF99. E existe a versão com oito caracteres, em que os dois últimos controlam a transparência.</p>
+<h2>RGB: o formato das telas</h2>
+<p>O RGB descreve a mesma cor com três números de 0 a 255, um para cada canal de luz da tela. O #00FF99 vira rgb(0, 255, 153). É o formato natural de monitores, câmeras e programas de edição, e aparece muito quando você precisa de transparência, na forma rgba, com um quarto valor entre 0 e 1.</p>
+<p>Para quem programa, RGB facilita contas: somar, escurecer ou clarear uma cor vira operação aritmética simples nos canais.</p>
+<div class="cta"><strong>Quer testar agora?</strong><p>Use a ferramenta gratuita, sem cadastro.</p><a class="btn" href="/geradores/conversor-cores.html">Conversor de cores HEX, RGB e HSL</a></div>
+<h2>HSL: o formato que combina com o olho humano</h2>
+<p>O HSL descreve a cor por matiz, saturação e luminosidade. O matiz é a posição no círculo de cores, de 0 a 360 graus; a saturação diz o quanto a cor é viva ou apagada; a luminosidade vai do preto ao branco passando pela cor pura no meio. O mesmo verde vira hsl(156, 100%, 50%).</p>
+<p>A vantagem prática é enorme para criar variações: para um tom mais escuro do botão, basta reduzir a luminosidade; para um fundo suave da mesma família, aumente a luminosidade e baixe a saturação. Você monta uma paleta coerente sem chutar códigos.</p>
+<h2>Como converter sem errar</h2>
+<p>A conversão entre HEX e RGB é direta, porque os dois descrevem os mesmos três canais, só muda a base numérica. Já o HSL exige cálculo de verdade, com ângulos e percentuais, e é aí que a conversão manual costuma errar. Um conversor visual resolve: você escolhe a cor no seletor ou cola qualquer formato e recebe os três equivalentes na hora, prontos para copiar.</p>
+<p>Aproveite e gere a paleta de tons da cor escolhida: variações claras e escuras consistentes servem para estados de botão, bordas, fundos e textos secundários, mantendo a identidade do projeto sem esforço.</p>
+<h2>Qual formato usar em cada caso</h2>
+<p>Para CSS e design system, HEX ou HSL: HEX pela tradição e compatibilidade, HSL quando o projeto trabalha com temas e variações calculadas. Para transparência sobre imagem, rgba ou HEX de oito dígitos. Para edição de foto e vídeo, RGB. E ao enviar cor para gráfica, lembre que impressão usa CMYK, outro universo: a cor da tela nunca sai idêntica no papel.</p>
+<p>O importante é padronizar dentro do projeto. Misturar formatos não quebra nada, mas dificulta manutenção e revisão de paleta.</p>
+<p>Um exercício rápido para fixar: pegue a cor principal da sua marca, converta para HSL e crie três variações mexendo só na luminosidade, uma para fundo claro, uma para botão e uma para texto sobre fundo escuro. Depois confira o contraste entre texto e fundo, porque cor bonita que ninguém consegue ler não serve. Ferramentas de contraste indicam se a combinação passa nos critérios de acessibilidade, e ajustar pela luminosidade do HSL é o caminho mais rápido para corrigir sem trocar a identidade da cor.</p>
+<h2>Ferramentas relacionadas</h2><div class="tools"><a href="/geradores/conversor-cores.html">Conversor de cores HEX, RGB e HSL</a><a href="/geradores/cores.html">Gerador de paleta de cores</a></div>
+<h2>Perguntas frequentes</h2><div class="faq-item"><h3>HEX e RGB mostram cores diferentes?</h3><p>Não. São duas escritas da mesma cor. #00FF99 e rgb(0, 255, 153) são idênticos na tela.</p></div><div class="faq-item"><h3>Como deixo uma cor mais clara mantendo o tom?</h3><p>No HSL, aumente a luminosidade. É a forma mais previsível de criar tons claros e escuros da mesma cor.</p></div><div class="faq-item"><h3>Posso usar HSL em qualquer navegador?</h3><p>Sim, HSL é suportado há muitos anos em todos os navegadores modernos, assim como HEX e RGB.</p></div>
+<h2>Continue lendo</h2><div class="tools"><a href="/blog/como-criar-link-whatsapp.html">Como criar link de WhatsApp</a><a href="/blog/qr-code-pix-como-funciona.html">QR Code Pix: como funciona</a></div>
+</main>
+<footer><div class="links"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/sobre.html">Sobre</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></div><p>© 2026 SEUIP.ORG — Ferramentas online grátis</p></footer>
+</body>
+</html>

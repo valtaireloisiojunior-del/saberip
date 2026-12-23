@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Localização por IP: como os sites sabem sua cidade (e por que erram) | SEUIP.ORG</title>
+<meta name="description" content="Como funciona a geolocalização por endereço IP, qual a precisão real, por que às vezes mostra outra cidade e o que ela não consegue descobrir.">
+<link rel="canonical" href="https://seuip.org/blog/localizacao-por-ip-como-funciona.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Localização por IP: como os sites sabem sua cidade (e por que erram) | SEUIP.ORG">
+<meta property="og:description" content="Como funciona a geolocalização por endereço IP, qual a precisão real, por que às vezes mostra outra cidade e o que ela não consegue descobrir.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seuip.org/blog/localizacao-por-ip-como-funciona.html">
+<meta property="og:image" content="https://seuip.org/favicon.svg">
+<meta property="og:locale" content="pt_BR">
+<meta property="article:published_time" content="2026-12-23">
+<meta name="theme-color" content="#00ff99">
+<link rel="stylesheet" href="/assets/seuip.css">
+<style>
+.article{max-width:800px;margin:0 auto;padding:2rem 1rem}
+.breadcrumb{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-bottom:1.2rem}
+.meta{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
+.article h2{margin:2rem 0 .8rem;font-size:1.35rem}
+.article p{color:#c9d6d1;margin-bottom:1rem;line-height:1.8}
+.cta{background:linear-gradient(135deg,rgba(0,255,153,.12),rgba(0,255,153,.03));border:1px solid rgba(0,255,153,.35);border-radius:16px;padding:1.4rem;margin:2rem 0;text-align:center}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:.6rem}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 2rem}
+.tools a{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.55rem 1rem;text-decoration:none;font-weight:600;font-size:.92rem}
+.tools a:hover{border-color:var(--primary)}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem}
+.faq-item h3{color:var(--primary);font-size:1.02rem;margin-bottom:.4rem}
+.faq-item p{margin:0}
+header.top{text-align:center;padding:1.4rem 1rem;border-bottom:1px solid var(--border)}
+header.top a.logo{font-size:1.9rem;font-weight:900;color:var(--primary);text-decoration:none;letter-spacing:-1px}
+header.top p{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-bottom:.8rem}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MCNWEQ8XMH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MCNWEQ8XMH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2713105320249369" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Localização por IP: como os sites sabem sua cidade (e por que erram)", "description": "Como funciona a geolocalização por endereço IP, qual a precisão real, por que às vezes mostra outra cidade e o que ela não consegue descobrir.", "url": "https://seuip.org/blog/localizacao-por-ip-como-funciona.html", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "SEUIP.ORG"}, "publisher": {"@type": "Organization", "name": "SEUIP.ORG"}, "articleSection": "IP e Rede"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Alguém descobre minha casa pelo IP?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A localização por IP chega no máximo à cidade ou região, e mesmo assim com erro frequente. Endereço exato não está no IP."}}, {"@type": "Question", "name": "Por que o site acha que estou em outra cidade?", "acceptedAnswer": {"@type": "Answer", "text": "Provavelmente sua operadora concentra a saída de internet em outra cidade, ou você está com VPN ativa. O banco de dados registra o ponto de saída da rede."}}, {"@type": "Question", "name": "Localização por IP é igual ao GPS?", "acceptedAnswer": {"@type": "Answer", "text": "Não. GPS usa satélites e é preciso a metros, com sua permissão. IP é estimativa por cadastro de rede, com precisão de cidade quando acerta."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="logo" href="/">SEUIP.ORG</a><p>Blog — IP e Rede</p></header>
+<main class="article">
+<nav class="breadcrumb"><a href="/">Início</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span>IP e Rede</span></nav>
+<h1>Localização por IP: como os sites sabem sua cidade (e por que erram)</h1>
+<p class="meta">4 min de leitura · Publicado em 23 de dezembro de 2026 · SEUIP.ORG</p>
+<p>Você entra em um site de notícias e ele já mostra a previsão do tempo da sua cidade, sem você ter digitado nada. Em outro, aparece a cidade errada, a centenas de quilômetros. Os dois casos vêm da mesma tecnologia: a localização estimada a partir do seu endereço IP. Saber como ela funciona explica tanto o acerto quanto o erro.</p>
+<h2>De onde vem a estimativa</h2>
+<p>Cada bloco de endereços IP pertence a uma operadora, que registra em qual região aqueles endereços são usados. Empresas de geolocalização cruzam esses registros com medições e dados públicos e montam bancos de dados que ligam faixas de IP a país, estado e cidade. Quando você acessa um site, ele consulta seu IP público nesse banco e recebe a localização provável.</p>
+<p>Repare no provável: não há GPS envolvido, nem leitura do seu aparelho. É uma inferência a partir de cadastro de rede, e a qualidade depende de quão bem a operadora organiza e declara seus blocos de endereços.</p>
+<h2>Qual é a precisão real</h2>
+<p>País, quase sempre certo. Estado, geralmente certo. Cidade, acerta na maioria das vezes em capitais e grandes centros, mas pode apontar para a cidade onde fica a central da operadora, não onde você está. Bairro e endereço, nunca: IP não tem essa precisão, por mais que sites de rastreamento prometam.</p>
+<p>Em conexão móvel, o desvio tende a ser maior, porque o tráfego de uma região inteira pode sair por poucos pontos da operadora. Já o GPS do celular, quando você autoriza, é outra história: preciso a poucos metros, mas só com sua permissão.</p>
+<div class="cta"><strong>Quer testar agora?</strong><p>Use a ferramenta gratuita, sem cadastro.</p><a class="btn" href="/geolocalizacao.html">Ver localização do meu IP</a></div>
+<h2>Por que às vezes mostra outra cidade</h2>
+<p>Os motivos clássicos são três. Primeiro, a operadora concentra a saída de internet de várias cidades em um único ponto, e o banco de dados registra esse ponto. Segundo, você está usando VPN, proxy ou o modo de economia de dados de algum aplicativo, e o IP visto é o do servidor intermediário. Terceiro, o bloco de IPs mudou de dono ou de região e o banco de dados ainda não atualizou.</p>
+<p>Se um serviço importante, como banco ou streaming, está te localizando errado de forma persistente, vale testar sem VPN, reiniciar o modem para trocar de IP e, em último caso, falar com a operadora.</p>
+<h2>Para que os sites usam isso</h2>
+<p>Os usos legítimos são muitos: mostrar idioma e moeda certos, previsão do tempo local, preços e frete regionais, conteúdo com direito de exibição por país e prevenção de fraude, quando um login surge de um país improvável minutos depois do anterior.</p>
+<p>Do seu lado, a localização por IP também serve de diagnóstico: confirmar se a VPN está ativa de verdade, ver por onde sua conexão está saindo e conferir a operadora associada ao seu endereço.</p>
+<h2>Privacidade: o que o IP revela e o que não revela</h2>
+<p>O IP público revela operadora e região aproximada, e permite que sites reconheçam visitas repetidas da mesma conexão. Ele não revela seu nome, endereço, nem quem está usando o aparelho. Quem pode ligar um IP a um assinante é só a operadora, mediante ordem judicial.</p>
+<p>Se a preocupação é rastreamento, o IP é só uma peça: cookies, conta logada e impressão digital do navegador identificam muito mais. VPN troca o IP visível, mas não resolve o resto sozinha.</p>
+<p>Se você administra um site, trate a localização por IP como sugestão, nunca como certeza para bloquear acesso. Bloquear cidade ou estado com base só nisso gera falso positivo, principalmente com operadoras que concentram tráfego e usuários de VPN corporativa. O uso correto é personalizar experiência e sinalizar risco para revisão, combinando com outros sinais. E se o seu público reclama de localização errada com frequência, vale comparar provedores de banco de dados de geolocalização, porque a qualidade varia bastante entre eles.</p>
+<h2>Ferramentas relacionadas</h2><div class="tools"><a href="/geolocalizacao.html">Ver localização do meu IP</a><a href="/meu-ip.html">Qual é meu IP</a><a href="/rastreamento-ip.html">Rastrear um endereço IP</a></div>
+<h2>Perguntas frequentes</h2><div class="faq-item"><h3>Alguém descobre minha casa pelo IP?</h3><p>Não. A localização por IP chega no máximo à cidade ou região, e mesmo assim com erro frequente. Endereço exato não está no IP.</p></div><div class="faq-item"><h3>Por que o site acha que estou em outra cidade?</h3><p>Provavelmente sua operadora concentra a saída de internet em outra cidade, ou você está com VPN ativa. O banco de dados registra o ponto de saída da rede.</p></div><div class="faq-item"><h3>Localização por IP é igual ao GPS?</h3><p>Não. GPS usa satélites e é preciso a metros, com sua permissão. IP é estimativa por cadastro de rede, com precisão de cidade quando acerta.</p></div>
+<h2>Continue lendo</h2><div class="tools"><a href="/blog/ip-publico-vs-ip-privado.html">IP público x IP privado</a><a href="/blog/como-descobrir-meu-ip.html">Como descobrir meu IP</a></div>
+</main>
+<footer><div class="links"><a href="/">Início</a><a href="/blog/">Blog</a><a href="/sobre.html">Sobre</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos</a></div><p>© 2026 SEUIP.ORG — Ferramentas online grátis</p></footer>
+</body>
+</html>
