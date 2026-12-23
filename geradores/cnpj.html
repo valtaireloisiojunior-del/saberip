@@ -633,15 +633,13 @@ body {
 
 <!-- 🎪 HEADER VIRAL -->
 <header class="viral-header">
-  <div class="viral-badge">🔥 MAIS DE 10K GERADOS HOJE!</div>
+  <div class="viral-badge">Dados fictícios para testes</div>
   
   <h1>⚡ GERADOR DE CNPJ VÁLIDO</h1>
   <p class="viral-tagline">Gere CNPJ para testes em <strong>1 SEGUNDO</strong> • Algoritmo Oficial da Receita Federal</p>
   
   <div class="viral-counter">
-    <span>🚀</span>
-    <span class="counter-number" id="counter">12.847</span>
-    <span>CNPJs gerados hoje</span>
+    <span class="sx-badge">✓ dígitos verificadores pelo algoritmo módulo 11</span>
   </div>
 </header>
 
@@ -687,6 +685,7 @@ body {
         <option value="5">5 CNPJs</option>
         <option value="10">10 CNPJs</option>
         <option value="20">20 CNPJs</option>
+        <option value="50">50 CNPJs</option>
       </select>
     </div>
     
@@ -714,8 +713,16 @@ body {
     <button class="viral-btn secondary" onclick="generateMultiple()">
       🔄 GERAR VÁRIOS DE UMA VEZ
     </button>
+    <button class="viral-btn secondary" onclick="copyList()">
+      📋 COPIAR LISTA
+    </button>
+    <button class="viral-btn secondary" onclick="downloadList()">
+      ⬇ BAIXAR .TXT
+    </button>
   </div>
   
+  <p class="sx-note" style="text-align:center">⚠️ CNPJs fictícios, gerados no seu navegador apenas para testes e desenvolvimento. Não correspondem a empresas reais; não use para cadastro real ou qualquer fim ilícito.</p>
+
   <!-- 📊 HISTÓRICO -->
   <div class="history-section">
     <h3 style="color:#00ff99; margin-bottom:15px;">📜 HISTÓRICO (Últimos 10)</h3>
@@ -893,8 +900,9 @@ particlesJS('particles-js', {
 // 🎯 VARIÁVEIS GLOBAIS
 // ============================================
 let lastGeneratedTime = 0;
-let generatedCount = parseInt(localStorage.getItem('cnpjGeneratedCount') || '12847');
+let generatedCount = 0;
 let history = JSON.parse(localStorage.getItem('cnpjHistory') || '[]');
+let lastResults = [];
 let timerInterval;
 
 // ============================================
@@ -902,8 +910,6 @@ let timerInterval;
 // ============================================
 function updateCounter() {
   generatedCount++;
-  localStorage.setItem('cnpjGeneratedCount', generatedCount.toString());
-  document.getElementById('counter').textContent = generatedCount.toLocaleString('pt-BR');
   
   // Evento GA4
   if (typeof gtag === 'function') {
@@ -967,7 +973,8 @@ function generateSingleCNPJ(formatted = true) {
   // Atualiza display
   const display = document.getElementById('cnpjDisplay');
   display.classList.remove('typing-animation');
-  display.innerHTML = `<span style="animation: glow 2s infinite;">${cnpj}</span>`;
+  lastResults = [cnpj];
+  display.innerHTML = `<span style="animation: glow 2s infinite;">${cnpj}</span> <span class="sx-badge">${validateCNPJ(cnpj) ? '✓ dígitos válidos' : '✗ inválido'}</span>`;
   
   // Adiciona ao histórico
   addToHistory(cnpj, formatted);
@@ -978,6 +985,12 @@ function generateSingleCNPJ(formatted = true) {
   
   // Mostra toast
   showToast(`✅ CNPJ gerado com sucesso!`, 'success');
+}
+
+function generateMultiple() {
+  const sel = document.getElementById('quantitySelect');
+  if (parseInt(sel.value) < 10) sel.value = '10';
+  generateCNPJ();
 }
 
 function generateMultipleCNPJs(quantity, formatted) {
@@ -1022,12 +1035,13 @@ function generateMultipleCNPJs(quantity, formatted) {
     if (generated === quantity) {
       clearInterval(interval);
       
+      lastResults = results.slice();
       // Mostra resultados
       display.innerHTML = `<div style="text-align:left; max-height:300px; overflow-y:auto; padding:20px; background:rgba(0,0,0,0.3); border-radius:10px;">
         <div style="color:#00ff99; font-size:1.3rem; margin-bottom:15px;">🎯 ${quantity} CNPJs Gerados:</div>
         ${results.map((cnpj, i) => `
           <div style="margin:10px 0; padding:10px; background:rgba(255,255,255,0.05); border-radius:5px; font-family:'Courier New', monospace; display:flex; justify-content:space-between; align-items:center;">
-            <span>${cnpj}</span>
+            <span>${cnpj} <span class="sx-badge">${validateCNPJ(cnpj) ? '✓ válido' : '✗ inválido'}</span></span>
             <button onclick="copyText('${cnpj.replace(/\D/g, '')}')" style="background:#00ff99; color:#000; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:0.8rem;">
               📋
             </button>
@@ -1040,8 +1054,6 @@ function generateMultipleCNPJs(quantity, formatted) {
       
       // Atualiza contador
       generatedCount += quantity;
-      localStorage.setItem('cnpjGeneratedCount', generatedCount.toString());
-      document.getElementById('counter').textContent = generatedCount.toLocaleString('pt-BR');
       
       showToast(`🎉 ${quantity} CNPJs gerados com sucesso!`, 'success');
     }
@@ -1051,6 +1063,35 @@ function generateMultipleCNPJs(quantity, formatted) {
 // ============================================
 // 📋 SISTEMA DE CÓPIA
 // ============================================
+function validateCNPJ(cnpj) {
+  const nums = cnpj.replace(/\D/g, '').split('').map(Number);
+  if (nums.length !== 14 || nums.every(n => n === nums[0])) return false;
+  const calc = (arr, weights) => {
+    const r = arr.reduce((acc, n, i) => acc + n * weights[i], 0) % 11;
+    return r < 2 ? 0 : 11 - r;
+  };
+  return calc(nums.slice(0, 12), [5,4,3,2,9,8,7,6,5,4,3,2]) === nums[12]
+      && calc(nums.slice(0, 13), [6,5,4,3,2,9,8,7,6,5,4,3,2]) === nums[13];
+}
+
+async function copyList() {
+  if (!lastResults.length) { showToast('❌ Gere um CNPJ primeiro', 'error'); return; }
+  try {
+    await navigator.clipboard.writeText(lastResults.join('\n'));
+    showToast('📋 Lista copiada (' + lastResults.length + ')!', 'success');
+  } catch (err) { showToast('❌ Erro ao copiar. Tente manualmente.', 'error'); }
+}
+
+function downloadList() {
+  if (!lastResults.length) { showToast('❌ Gere um CNPJ primeiro', 'error'); return; }
+  const blob = new Blob([lastResults.join('\n') + '\n'], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cnpjs-para-testes.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 async function copyCNPJ() {
   const display = document.getElementById('cnpjDisplay');
   const text = display.textContent.replace(/\D/g, '');

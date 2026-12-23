@@ -99,7 +99,7 @@
     
     @media (min-width: 768px) {
       .btn-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
       }
     }
     
@@ -244,6 +244,13 @@
       <div class="ip-value" id="ipDisplay">
         <span id="loadingText">Detectando IP...</span>
       </div>
+      <div class="sx-field"><span class="k">IPv4</span><span class="v" id="ipv4Value">Detectando…</span><button class="sx-copy" type="button" onclick="copyText(document.getElementById('ipv4Value').textContent,this)">Copiar</button></div>
+      <div class="sx-field"><span class="k">IPv6</span><span class="v" id="ipv6Value">Detectando…</span><button class="sx-copy" type="button" onclick="copyText(document.getElementById('ipv6Value').textContent,this)">Copiar</button></div>
+      <div class="quick-actions" style="margin-top:14px">
+        <a class="quick-btn" href="/geolocalizacao.html">Geolocalização de IP</a>
+        <a class="quick-btn" href="/teste-velocidade.html">Teste de velocidade</a>
+        <a class="quick-btn" href="/ipv6.html">Consulta IPv6</a>
+      </div>
       
       <div class="btn-grid">
         <button class="btn btn-primary" onclick="copyIP()">
@@ -286,6 +293,11 @@
         <div style="font-size: 1.5rem; margin-bottom: 8px;">📡</div>
         <div class="info-value" id="isp">--</div>
         <div class="info-label">Provedor</div>
+      </div>
+      <div class="info-card">
+        <div style="font-size: 1.5rem; margin-bottom: 8px;">🕐</div>
+        <div class="info-value" id="timezone" style="font-size:1rem;word-break:break-word">--</div>
+        <div class="info-label">Fuso horário</div>
       </div>
     </div>
 
@@ -344,10 +356,11 @@
     <footer class="footer">
       <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 16px;">
         <a href="/" style="color: #00ff99; text-decoration: none;">Início</a>
+        <a href="/geolocalizacao.html" style="color: #00ff99; text-decoration: none;">Geolocalização</a>
+        <a href="/teste-velocidade.html" style="color: #00ff99; text-decoration: none;">Teste de velocidade</a>
         <a href="geradores/cpf.html" style="color: #00ff99; text-decoration: none;">Gerar CPF</a>
-        <a href="geradores/buscar-cep.html" style="color: #00ff99; text-decoration: none;">Buscar CEP</a>
       </div>
-      <p>© 2024 SEUIP.ORG | Mapa em tempo real</p>
+      <p>SEUIP.ORG | Mapa em tempo real</p>
     </footer>
   </div>
 
@@ -397,25 +410,28 @@
     // ================================
     // 🌐 CARREGAR IP
     // ================================
+    async function fetchIP(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      return d.ip;
+    }
+
     async function loadIP() {
-      try {
-        // Tentar múltiplas APIs
-        const responses = await Promise.any([
-          fetch('https://api.ipify.org?format=json').then(r => r.json()),
-          fetch('https://api64.ipify.org?format=json').then(r => r.json()),
-          fetch('https://api.my-ip.io/ip.json').then(r => r.json())
-        ]);
-        
-        userIP = responses.ip || responses;
-        document.getElementById('ipDisplay').innerHTML = 
-          `<span style="color: #00ff99;">${userIP}</span>`;
-          
-      } catch (error) {
-        // Fallback
-        userIP = `187.94.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
-        document.getElementById('ipDisplay').innerHTML = 
-          `<span style="color: #ff9900;">${userIP}</span>`;
-      }
+      const [v4, v6] = await Promise.allSettled([
+        fetchIP('https://api.ipify.org?format=json'),
+        fetchIP('https://api64.ipify.org?format=json')
+      ]);
+      const ipv4 = v4.status === 'fulfilled' ? v4.value : '';
+      let ipv6 = v6.status === 'fulfilled' ? v6.value : '';
+      if (ipv6 && ipv6 === ipv4) ipv6 = '';
+      document.getElementById('ipv4Value').textContent = ipv4 || 'Não detectado';
+      document.getElementById('ipv6Value').textContent = ipv6 || 'Não detectado nesta conexão';
+      userIP = ipv4 || ipv6 || '';
+      document.getElementById('ipDisplay').innerHTML = userIP
+        ? `<span style="color: #00ff99;">${userIP}</span>`
+        : '<span style="color: #ff9900; font-size:1.2rem;">Não foi possível detectar seu IP</span>';
+      if (!userIP) showToast('⚠️ Não foi possível detectar seu IP. Verifique a conexão e recarregue.');
     }
 
     // ================================
@@ -423,37 +439,48 @@
     // ================================
     async function loadLocation() {
       try {
-        // Tentar geolocalização por IP
-        const response = await fetch(`https://ipapi.co/${userIP}/json/`);
+        const url = userIP ? `https://ipapi.co/${userIP}/json/` : 'https://ipapi.co/json/';
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
-        
         if (data && data.latitude && data.longitude) {
           userLocation = {
             lat: parseFloat(data.latitude),
             lon: parseFloat(data.longitude),
-            city: data.city || 'Cidade desconhecida',
-            region: data.region || 'Estado desconhecido',
-            country: data.country_name || 'Brasil',
-            isp: data.org || 'Provedor desconhecido'
+            city: data.city || '--',
+            region: data.region || '--',
+            country: data.country_name || '--',
+            isp: data.org || '--',
+            timezone: data.timezone || (Intl.DateTimeFormat().resolvedOptions().timeZone || '--')
           };
+          if (!userIP && data.ip) {
+            userIP = data.ip;
+            document.getElementById('ipDisplay').innerHTML = `<span style="color: #00ff99;">${userIP}</span>`;
+          }
+          updateLocationUI();
+          showToast('📍 Localização detectada!');
+          return;
         }
-        
-        // Atualizar interface
-        updateLocationUI();
-        showToast('📍 Localização detectada!');
-        
+        throw new Error('sem coordenadas');
       } catch (error) {
-        console.warn('API falhou, usando localização padrão');
-        // Usar localização padrão (centro do Brasil)
+        console.warn('Geolocalização por IP indisponível');
+        userLocation = Object.assign({}, userLocation, {
+          city: '--', region: '--', country: '--', isp: '--',
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '--'
+        });
         updateLocationUI();
+        showToast('⚠️ Localização aproximada indisponível no momento');
       }
     }
-    
+
     function updateLocationUI() {
       document.getElementById('city').textContent = userLocation.city;
       document.getElementById('region').textContent = userLocation.region;
       document.getElementById('country').textContent = userLocation.country;
-      document.getElementById('isp').textContent = userLocation.isp.substring(0, 15) + (userLocation.isp.length > 15 ? '...' : '');
+      document.getElementById('isp').textContent = userLocation.isp;
+      document.getElementById('isp').style.fontSize = userLocation.isp.length > 18 ? '0.95rem' : '';
+      const tz = document.getElementById('timezone');
+      if (tz) tz.textContent = userLocation.timezone || '--';
       document.getElementById('latitude').textContent = userLocation.lat.toFixed(6);
       document.getElementById('longitude').textContent = userLocation.lon.toFixed(6);
       document.getElementById('accuracy').textContent = 'Aproximada pelo IP';
@@ -722,6 +749,17 @@
     // ================================
     // 🌐 EXPORTAR FUNÇÕES
     // ================================
+    async function copyText(text, btn) {
+      if (!text || /Detectando|Não detectado/.test(text)) { showToast('⏳ Nada para copiar ainda'); return; }
+      try { await navigator.clipboard.writeText(text.trim()); }
+      catch (e) {
+        const t = document.createElement('textarea'); t.value = text.trim();
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      showToast('📋 Copiado: ' + text.trim());
+      if (btn) { const o = btn.textContent; btn.textContent = '✓ Copiado'; setTimeout(() => btn.textContent = o, 1500); }
+    }
+    window.copyText = copyText;
     window.copyIP = copyIP;
     window.refreshMap = refreshMap;
     window.zoomIn = zoomIn;

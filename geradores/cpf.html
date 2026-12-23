@@ -338,6 +338,11 @@
                 <div class="control-group">
                     <label for="quantity">Quantidade de CPFs:</label>
                     <input type="number" id="quantity" min="1" max="50" value="1">
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <button type="button" class="btn-secondary" data-qty="1">1</button>
+                        <button type="button" class="btn-secondary" data-qty="10">10</button>
+                        <button type="button" class="btn-secondary" data-qty="50">50</button>
+                    </div>
                 </div>
                 
                 <div class="checkbox-group">
@@ -376,6 +381,7 @@
                 
                 <div class="results-actions">
                     <button id="copyBtn" class="btn-secondary">📋 Copiar Todos</button>
+                    <button id="downloadBtn" class="btn-secondary">⬇ Baixar .txt</button>
                     <button id="clearBtn" class="btn-secondary">🗑️ Limpar Lista</button>
                 </div>
                 <div id="copyFeedback" class="copy-feedback"></div>
@@ -495,16 +501,16 @@
             
             <p>O Gerador de CPF Válido do SeuIP.org é uma ferramenta técnica especializada para desenvolvedores, testadores e estudantes que necessitam de dados estruturados corretamente para seus projetos. Ao implementar o algoritmo oficial de cálculo, fornecemos uma solução confiável para testes de software, sempre enfatizando o uso ético e legal dos dados gerados. Lembre-se: ferramentas técnicas exigem responsabilidade no uso.</p>
             
-            <p>Para outras ferramentas relacionadas, explore nossa seção de <a href="/geradores/" style="color: var(--secondary);">geradores</a> e <a href="/validadores/" style="color: var(--secondary);">validadores</a>.</p>
+            <p>Para outras ferramentas relacionadas, explore nossa seção de <a href="/" style="color: var(--secondary);">geradores</a> e <a href="/" style="color: var(--secondary);">validadores</a>.</p>
         </article>
     </main>
     
     <footer>
         <nav class="footer-links">
             <a href="/">Início</a>
-            <a href="/geradores/">Geradores</a>
-            <a href="/validadores/">Validadores</a>
-            <a href="/ip/">Ferramentas IP</a>
+            <a href="/">Geradores</a>
+            <a href="/">Validadores</a>
+            <a href="/">Ferramentas IP</a>
             <a href="/privacidade.html">Política de Privacidade</a>
             <a href="/termos.html">Termos de Uso</a>
         </nav>
@@ -590,19 +596,57 @@
             cpfs.forEach((cpf, index) => {
                 const cpfElement = document.createElement('div');
                 cpfElement.className = 'cpf-result';
-                cpfElement.textContent = cpf;
                 cpfElement.style.margin = '5px 0';
                 cpfElement.style.padding = '10px';
                 cpfElement.style.background = '#1a1a1a';
                 cpfElement.style.borderRadius = '4px';
                 cpfElement.style.width = '100%';
-                cpfElement.style.textAlign = 'center';
+                cpfElement.style.display = 'flex';
+                cpfElement.style.alignItems = 'center';
+                cpfElement.style.justifyContent = 'center';
+                cpfElement.style.gap = '10px';
+                cpfElement.style.flexWrap = 'wrap';
+                const valido = validateCPF(cpf);
+                const num = document.createElement('span');
+                num.textContent = cpf;
+                const badge = document.createElement('span');
+                badge.className = 'sx-badge';
+                badge.textContent = valido ? '✓ dígitos válidos' : '✗ inválido';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sx-copy';
+                btn.textContent = 'Copiar';
+                btn.addEventListener('click', async () => {
+                    try { await navigator.clipboard.writeText(cpf); } catch (e) {}
+                    btn.textContent = '✓ Copiado';
+                    setTimeout(() => btn.textContent = 'Copiar', 1500);
+                });
+                cpfElement.append(num, badge, btn);
                 resultsDisplay.appendChild(cpfElement);
             });
             
             copyBtn.disabled = false;
         }
         
+        // Validar dígitos verificadores de um CPF (com ou sem máscara)
+        function validateCPF(cpf) {
+            const nums = cpf.replace(/\D/g, '').split('').map(Number);
+            if (nums.length !== 11 || nums.every(n => n === nums[0])) return false;
+            return calculateDigit(nums.slice(0, 9)) === nums[9]
+                && calculateDigit(nums.slice(0, 10)) === nums[10];
+        }
+
+        // Baixar lista em .txt
+        function downloadList() {
+            if (generatedCPFs.length === 0) return;
+            const blob = new Blob([generatedCPFs.join('\n') + '\n'], {type: 'text/plain;charset=utf-8'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'cpfs-para-testes.txt';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
         // Copiar CPFs para clipboard
         async function copyToClipboard() {
             if (generatedCPFs.length === 0) return;
@@ -672,6 +716,10 @@
         });
         
         copyBtn.addEventListener('click', copyToClipboard);
+        document.getElementById('downloadBtn').addEventListener('click', downloadList);
+        document.querySelectorAll('[data-qty]').forEach(b => b.addEventListener('click', () => {
+            quantityInput.value = b.dataset.qty;
+        }));
         clearBtn.addEventListener('click', clearResults);
         
         // Validação em tempo real da quantidade
