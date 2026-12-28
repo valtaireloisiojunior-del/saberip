@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b0f0e">
+<title>SEUIP.ORG — Free Online Tools: My IP, Password and WhatsApp Link Generator</title><meta name="description" content="Free online tools with no sign-up: check your IP address, generate a strong password, create a WhatsApp link, make a Pix QR code and validate a CPF.">
+<link rel="canonical" href="https://seuip.org/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://seuip.org/">
+<link rel="alternate" hreflang="en" href="https://seuip.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://seuip.org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="SEUIP.ORG — Free Online Tools: My IP, Password and WhatsApp Link Generator"><meta property="og:description" content="Free online tools with no sign-up: check your IP address, generate a strong password, create a WhatsApp link, make a Pix QR code and validate a CPF."><meta property="og:type" content="website"><meta property="og:url" content="https://seuip.org/en/"><meta property="og:image" content="https://seuip.org/favicon.svg"><meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/assets/seuip.css"><style>
+.en-wrap{max-width:860px;margin:0 auto;padding:34px 18px 10px}.en-lead{color:var(--muted);font-size:1.06rem;max-width:700px}
+.en-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin:22px 0}
+.en-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.en-grid label{color:var(--muted);font-size:.9rem;font-weight:650;display:block;margin-bottom:6px}
+.en-grid input,.en-grid select,.en-grid textarea{width:100%}.en-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.en-output{width:100%;min-height:54px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+.en-note{color:var(--muted);font-size:.94rem}.en-result{font-size:1.25rem;font-weight:800;margin-top:16px}.en-ok{color:var(--primary)}.en-bad{color:#ff6b6b}
+.en-faq{margin:34px 0}.en-faq details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:10px 0}.en-faq summary{cursor:pointer;font-weight:700}.en-faq p{color:var(--muted)}
+.en-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0}.lang-link{font-weight:800}
+#qrBox{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:18px auto}#qrBox img,#qrBox canvas{display:block}
+.checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.checks label{color:var(--muted)}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-MCNWEQ8XMH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MCNWEQ8XMH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2713105320249369" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/en/">SEUIP<span>.ORG</span></a>
+<nav class="site-nav" aria-label="Main"><a href="/en/what-is-my-ip.html">My IP</a><a href="/en/password-generator.html">Password Generator</a><a href="/en/whatsapp-link-generator.html">WhatsApp Link</a><a href="/en/pix-qr-code-generator.html">Pix QR Code</a><a class="lang-link" href="https://seuip.org/" hreflang="pt-BR">Português</a></nav></div></header>
+<main class="en-wrap"><h1>Free online tools, <span class="accent">no sign-up</span></h1><p class="en-lead">Check your IP address and use practical browser-based tools from anywhere in the world.</p><div class="ip-card"><div class="ip-label">Your public IP address</div><div class="ip-value" id="currentIp">Loading…</div><div class="quick-actions"><button type="button" onclick="copyIP()">Copy IP</button><a class="quick-btn" href="/en/what-is-my-ip.html">IP details and location</a></div></div>
+<div class="en-tools">
+<article class="tool-card"><h3>What Is My IP?</h3><p>See your public IPv4 and IPv6 addresses, approximate location, provider and time zone.</p><a class="tool-link" href="/en/what-is-my-ip.html">Check my IP</a></article>
+<article class="tool-card"><h3>Strong Password Generator</h3><p>Create a long random password locally in your browser. Nothing is sent to a server.</p><a class="tool-link" href="/en/password-generator.html">Generate password</a></article>
+<article class="tool-card"><h3>WhatsApp Link Generator</h3><p>Build a wa.me click-to-chat link with an optional prefilled message for customers and campaigns.</p><a class="tool-link" href="/en/whatsapp-link-generator.html">Create WhatsApp link</a></article>
+<article class="tool-card"><h3>Pix QR Code Generator</h3><p>Create a static Pix BR Code and QR code for Brazil's instant payment system.</p><a class="tool-link" href="/en/pix-qr-code-generator.html">Generate Pix QR code</a></article>
+<article class="tool-card"><h3>CPF Validator</h3><p>Understand and mathematically validate a Brazilian CPF taxpayer number.</p><a class="tool-link" href="/en/cpf-validator.html">Validate CPF</a></article>
+</div><section><h2>Free online tools, no sign-up</h2><p class="en-note">SEUIP.ORG started in Brazil and is expanding in English for visitors worldwide. The tools run in your browser whenever possible, so generated passwords, links and validation results stay on your device.</p></section>
+<script>async function detectIP(){try{const r=await fetch('https://api.ipify.org?format=json');const d=await r.json();document.getElementById('currentIp').textContent=d.ip}catch(e){document.getElementById('currentIp').textContent='Not detected'}}async function copyIP(){const v=document.getElementById('currentIp').textContent;if(v&&!v.includes('Loading'))await navigator.clipboard.writeText(v)}detectIP();</script><section class="en-faq"><h2>Frequently asked questions</h2><details><summary>Are SEUIP.ORG tools free?</summary><p>Yes. The English tools on this page are free to use and do not require an account.</p></details><details><summary>Do generated passwords leave my browser?</summary><p>No. Password generation happens locally in your browser and the result is not sent to SEUIP.ORG.</p></details><details><summary>Why does a Brazilian site offer Pix and CPF tools?</summary><p>Pix is Brazil's instant payment system and CPF is Brazil's individual taxpayer number. These tools help international users who work with Brazilian customers, developers and businesses.</p></details><details><summary>Can I use the Portuguese version?</summary><p>Yes. Use the Português link in the header to open the corresponding Portuguese page.</p></details></section>
+<p class="en-note"><strong>More free tools:</strong> <a href="/en/what-is-my-ip.html">What is my IP?</a> · <a href="/en/password-generator.html">Password generator</a> · <a href="/en/whatsapp-link-generator.html">WhatsApp link generator</a> · <a href="/en/pix-qr-code-generator.html">Pix QR code generator</a> · <a href="/en/cpf-validator.html">CPF validator</a></p>
+</main><footer><a href="/en/">Home</a><a href="https://seuip.org/" hreflang="pt-BR">Português</a><a href="/privacidade.html">Privacy</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are SEUIP.ORG tools free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The English tools on this page are free to use and do not require an account."}}, {"@type": "Question", "name": "Do generated passwords leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "No. Password generation happens locally in your browser and the result is not sent to SEUIP.ORG."}}, {"@type": "Question", "name": "Why does a Brazilian site offer Pix and CPF tools?", "acceptedAnswer": {"@type": "Answer", "text": "Pix is Brazil's instant payment system and CPF is Brazil's individual taxpayer number. These tools help international users who work with Brazilian customers, developers and businesses."}}, {"@type": "Question", "name": "Can I use the Portuguese version?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the Português link in the header to open the corresponding Portuguese page."}}]}</script>
+</body></html>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seuip.org/</loc><lastmod>2026-12-23</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://seuip.org/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/"/><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://seuip.org/blog/ip-publico-vs-ip-privado.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/blog/dados-ficticios-para-testes.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/blog/email-temporario-quando-usar.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -56,12 +56,12 @@
   <url><loc>https://seuip.org/geradores/pessoas.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/ping-traceroute.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/pis-pasep.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://seuip.org/geradores/pix.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://seuip.org/geradores/pix.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/geradores/pix.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/pix-qr-code-generator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/geradores/pix.html"/><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://seuip.org/geradores/placa-veiculo.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/qr-code.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/renavam.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/rg.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://seuip.org/geradores/senha.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://seuip.org/geradores/senha.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/geradores/senha.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/password-generator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/geradores/senha.html"/><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://seuip.org/geradores/tabelas.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/telefone.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/texto-aleatorio.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -69,13 +69,13 @@
   <url><loc>https://seuip.org/geradores/token.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/uuid.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/geradores/veiculo.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://seuip.org/geradores/whatsapp-link.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://seuip.org/geradores/whatsapp-link.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/geradores/whatsapp-link.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/whatsapp-link-generator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/geradores/whatsapp-link.html"/><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://seuip.org/geradores/whois.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/ip/ip-bloqueado.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/ipv4.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/ipv6.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/mapa-rede.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://seuip.org/meu-ip.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://seuip.org/meu-ip.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/meu-ip.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/what-is-my-ip.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/meu-ip.html"/><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://seuip.org/privacidade.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/rastreamento-ip.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/sobre.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -85,8 +85,14 @@
   <url><loc>https://seuip.org/validadores/cep.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/validadores/cnh.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/validadores/cnpj.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://seuip.org/validadores/cpf.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://seuip.org/validadores/cpf.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/validadores/cpf.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/cpf-validator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/validadores/cpf.html"/><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://seuip.org/validadores/email.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/validadores/rg.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://seuip.org/validadores/senha.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://seuip.org/en/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/"/><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://seuip.org/en/password-generator.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/geradores/senha.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/password-generator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/geradores/senha.html"/><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://seuip.org/en/pix-qr-code-generator.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/geradores/pix.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/pix-qr-code-generator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/geradores/pix.html"/><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://seuip.org/en/whatsapp-link-generator.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/geradores/whatsapp-link.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/whatsapp-link-generator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/geradores/whatsapp-link.html"/><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://seuip.org/en/cpf-validator.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/validadores/cpf.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/cpf-validator.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/validadores/cpf.html"/><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://seuip.org/en/what-is-my-ip.html</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://seuip.org/meu-ip.html"/><xhtml:link rel="alternate" hreflang="en" href="https://seuip.org/en/what-is-my-ip.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://seuip.org/meu-ip.html"/><lastmod>2026-12-28</lastmod></url>
 </urlset>

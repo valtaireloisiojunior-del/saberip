@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b0f0e">
+<title>CPF Validator — Check a Brazilian CPF Number | SEUIP.ORG</title><meta name="description" content="Validate the check digits of a Brazilian CPF taxpayer number online for free. Learn what mathematical validation can and cannot prove.">
+<link rel="canonical" href="https://seuip.org/en/cpf-validator.html">
+<link rel="alternate" hreflang="pt-BR" href="https://seuip.org/validadores/cpf.html">
+<link rel="alternate" hreflang="en" href="https://seuip.org/en/cpf-validator.html">
+<link rel="alternate" hreflang="x-default" href="https://seuip.org/validadores/cpf.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="CPF Validator — Check a Brazilian CPF Number | SEUIP.ORG"><meta property="og:description" content="Validate the check digits of a Brazilian CPF taxpayer number online for free. Learn what mathematical validation can and cannot prove."><meta property="og:type" content="website"><meta property="og:url" content="https://seuip.org/en/cpf-validator.html"><meta property="og:image" content="https://seuip.org/favicon.svg"><meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/assets/seuip.css"><style>
+.en-wrap{max-width:860px;margin:0 auto;padding:34px 18px 10px}.en-lead{color:var(--muted);font-size:1.06rem;max-width:700px}
+.en-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin:22px 0}
+.en-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.en-grid label{color:var(--muted);font-size:.9rem;font-weight:650;display:block;margin-bottom:6px}
+.en-grid input,.en-grid select,.en-grid textarea{width:100%}.en-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.en-output{width:100%;min-height:54px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+.en-note{color:var(--muted);font-size:.94rem}.en-result{font-size:1.25rem;font-weight:800;margin-top:16px}.en-ok{color:var(--primary)}.en-bad{color:#ff6b6b}
+.en-faq{margin:34px 0}.en-faq details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:10px 0}.en-faq summary{cursor:pointer;font-weight:700}.en-faq p{color:var(--muted)}
+.en-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0}.lang-link{font-weight:800}
+#qrBox{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:18px auto}#qrBox img,#qrBox canvas{display:block}
+.checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.checks label{color:var(--muted)}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-MCNWEQ8XMH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MCNWEQ8XMH');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2713105320249369" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/en/">SEUIP<span>.ORG</span></a>
+<nav class="site-nav" aria-label="Main"><a href="/en/what-is-my-ip.html">My IP</a><a href="/en/password-generator.html">Password Generator</a><a href="/en/whatsapp-link-generator.html">WhatsApp Link</a><a href="/en/pix-qr-code-generator.html">Pix QR Code</a><a class="lang-link" href="https://seuip.org/validadores/cpf.html" hreflang="pt-BR">Português</a></nav></div></header>
+<main class="en-wrap"><h1>CPF Validator</h1><p class="en-lead">Check whether a Brazilian CPF number passes its mathematical check-digit validation.</p><section class="en-card"><label for="cpf"><strong>CPF number</strong></label><input id="cpf" class="en-output" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off">
+<div class="en-actions"><button type="button" onclick="validateCPF()">Validate CPF</button></div><div class="en-result" id="result" aria-live="polite"></div>
+<p class="en-note">The check runs locally in your browser. Do not enter another person's CPF unless you have a legitimate reason and permission.</p></section>
+<section><h2>What is a CPF?</h2><p class="en-note">CPF stands for Cadastro de Pessoas Físicas, Brazil's individual taxpayer identification number. It has 11 digits: nine base digits followed by two mathematical check digits. This tool recalculates those check digits. A mathematically valid result does not prove that the CPF exists, belongs to a particular person or is in good standing with Brazil's Federal Revenue service.</p></section>
+<script>function validateCPF(){const cpf=document.getElementById('cpf').value.replace(/\D/g,''),r=document.getElementById('result');let ok=cpf.length===11&&!/^(\d)\1+$/.test(cpf);if(ok){for(const pos of [9,10]){let sum=0;for(let i=0;i<pos;i++)sum+=+cpf[i]*(pos+1-i);let digit=(sum*10)%11;if(digit===10)digit=0;if(digit!==+cpf[pos])ok=false}}r.textContent=ok?'Mathematically valid CPF ✓':'Invalid CPF ✕';r.className='en-result '+(ok?'en-ok':'en-bad')}</script><section class="en-faq"><h2>Frequently asked questions</h2><details><summary>What does this CPF validator check?</summary><p>It recalculates the two CPF check digits from the first nine digits. Matching digits mean the number is mathematically valid.</p></details><details><summary>Does a valid CPF prove a person exists?</summary><p>No. Mathematical validation cannot confirm identity, ownership or registration status. Only official Brazilian government channels can confirm those details.</p></details><details><summary>Can I enter punctuation?</summary><p>Yes. The tool accepts the formatted pattern 000.000.000-00 or only the 11 digits.</p></details><details><summary>Is the CPF sent to a server?</summary><p>No. Validation happens in your browser and the number is not stored by SEUIP.ORG.</p></details></section>
+<p class="en-note"><strong>More free tools:</strong> <a href="/en/what-is-my-ip.html">What is my IP?</a> · <a href="/en/password-generator.html">Password generator</a> · <a href="/en/whatsapp-link-generator.html">WhatsApp link generator</a> · <a href="/en/pix-qr-code-generator.html">Pix QR code generator</a> · <a href="/en/cpf-validator.html">CPF validator</a></p>
+</main><footer><a href="/en/">Home</a><a href="https://seuip.org/validadores/cpf.html" hreflang="pt-BR">Português</a><a href="/privacidade.html">Privacy</a></footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this CPF validator check?", "acceptedAnswer": {"@type": "Answer", "text": "It recalculates the two CPF check digits from the first nine digits. Matching digits mean the number is mathematically valid."}}, {"@type": "Question", "name": "Does a valid CPF prove a person exists?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mathematical validation cannot confirm identity, ownership or registration status. Only official Brazilian government channels can confirm those details."}}, {"@type": "Question", "name": "Can I enter punctuation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool accepts the formatted pattern 000.000.000-00 or only the 11 digits."}}, {"@type": "Question", "name": "Is the CPF sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Validation happens in your browser and the number is not stored by SEUIP.ORG."}}]}</script>
+</body></html>
